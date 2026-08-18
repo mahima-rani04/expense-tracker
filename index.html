@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f5f7;
+            color: #222;
+
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #777;
+        }
+
+
+        /* =========================
+           BALANCE
+        ========================= */
+
+        .balance-card {
+            background: #222;
+            color: white;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            margin-bottom: 18px;
+
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .balance-card p {
+            color: #bbb;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+        #balance {
+            font-size: 38px;
+        }
+
+
+        /* =========================
+           INCOME / EXPENSE
+        ========================= */
+
+        .summary {
+            display: flex;
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            flex: 1;
+
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 14px;
+
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-card p {
+            color: #777;
+
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+        .summary-card strong {
+            font-size: 25px;
+        }
+
+        #incomeAmount {
+            color: #16a34a;
+        }
+
+        #expenseAmount {
+            color: #dc2626;
+        }
+
+
+        /* =========================
+           ADD TRANSACTION
+        ========================= */
+
+        .form-card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+
+            margin-bottom: 25px;
+        }
+
+        .form-card h2 {
+            margin-bottom: 20px;
+
+            font-size: 21px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 13px;
+
+            color: #555;
+
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #222;
+        }
+
+        #addTransactionBtn {
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #222;
+
+            color: white;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+        }
+
+        #addTransactionBtn:hover {
+            opacity: 0.85;
+        }
+
+
+        /* =========================
+           TRANSACTIONS
+        ========================= */
+
+        .transactions-card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .transaction-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .transaction-header h2 {
+            font-size: 21px;
+        }
+
+        #transactionCount {
+            color: #777;
+
+            font-size: 13px;
+        }
+
+        #transactionList {
+            list-style: none;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+
+        /* =========================
+           TRANSACTION ITEM
+        ========================= */
+
+        .transaction-item {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 15px;
+
+            border: 1px solid #eee;
+
+            border-radius: 10px;
+
+            background: #fafafa;
+        }
+
+        .transaction-info h3 {
+            font-size: 15px;
+
+            margin-bottom: 5px;
+        }
+
+        .transaction-info p {
+            color: #888;
+
+            font-size: 12px;
+        }
+
+        .transaction-right {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .transaction-amount {
+            font-weight: bold;
+        }
+
+        .income {
+            color: #16a34a;
+        }
+
+        .expense {
+            color: #dc2626;
+        }
+
+        .delete-btn {
+            border: none;
+
+            background: transparent;
+
+            color: #dc2626;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           FILTERS
+        ========================= */
+
+        .filters {
+            display: flex;
+
+            gap: 7px;
+
+            margin-bottom: 18px;
+        }
+
+        .filter-btn {
+            padding: 8px 13px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            background: white;
+
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #222;
+
+            color: white;
+
+            border-color: #222;
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        #emptyMessage {
+            text-align: center;
+
+            padding: 40px 10px;
+
+            color: #888;
+        }
+
+        #emptyMessage p {
+            margin-bottom: 5px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 25px 15px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .summary {
+                flex-direction: column;
+            }
+
+            .transaction-item {
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+            .transaction-right {
+                flex-direction: column;
+
+                align-items: flex-end;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <h1>
+                Expense Tracker
+            </h1>
+
+            <p>
+                Track your money. Understand your spending.
+            </p>
+
+        </header>
+
+
+        <!-- BALANCE -->
+
+        <section class="balance-card">
+
+            <p>
+                CURRENT BALANCE
+            </p>
+
+            <h2 id="balance">
+                ₹0
+            </h2>
+
+        </section>
+
+
+        <!-- INCOME / EXPENSE -->
+
+        <section class="summary">
+
+            <div class="summary-card">
+
+                <p>
+                    TOTAL INCOME
+                </p>
+
+                <strong id="incomeAmount">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <p>
+                    TOTAL EXPENSE
+                </p>
+
+                <strong id="expenseAmount">
+                    ₹0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD TRANSACTION -->
+
+        <section class="form-card">
+
+            <h2>
+                Add Transaction
+            </h2>
+
+
+            <form id="transactionForm">
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="e.g. Groceries"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="amount">
+                        Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="e.g. 500"
+                        min="0"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="type">
+                        Transaction Type
+                    </label>
+
+                    <select id="type">
+
+                        <option value="expense">
+                            Expense
+                        </option>
+
+                        <option value="income">
+                            Income
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="category">
+                        Category
+                    </label>
+
+                    <select id="category">
+
+                        <option value="food">
+                            Food
+                        </option>
+
+                        <option value="shopping">
+                            Shopping
+                        </option>
+
+                        <option value="transport">
+                            Transport
+                        </option>
+
+                        <option value="education">
+                            Education
+                        </option>
+
+                        <option value="entertainment">
+                            Entertainment
+                        </option>
+
+                        <option value="bills">
+                            Bills
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="date">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="addTransactionBtn"
+                >
+                    Add Transaction
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+        <!-- TRANSACTIONS -->
+
+        <section class="transactions-card">
+
+
+            <div class="transaction-header">
+
+                <h2>
+                    Transactions
+                </h2>
+
+
+            </div>
+
+
+            <!-- FILTER BUTTONS -->
+
+            <div class="filters">
+
+                <button
+                    class="filter-btn active"
+                    id="allBtn"
+                    type="button"
+                >
+                    All
+                </button>
+
+                <button
+                    class="filter-btn"
+                    id="incomeBtn"
+                    type="button"
+                >
+                    Income
+                </button>
+
+                <button
+                    class="filter-btn"
+                    id="expenseBtn"
+                    type="button"
+                >
+                    Expenses
+                </button>
+
+            </div>
+
+
+            <!-- TRANSACTION LIST -->
+
+            <ul id="transactionList"></ul>
+
+
+            <!-- EMPTY MESSAGE -->
+
+            <div id="emptyMessage">
+
+                <p>
+                    No transactions yet.
+                </p>
+
+                <small>
+                    Add your first transaction above.
+                </small>
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+    <script src="./script.js">
+    </script>
+
+</body>
+
+</html>
